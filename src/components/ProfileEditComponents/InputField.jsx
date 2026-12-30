@@ -9,7 +9,7 @@ const InputField = ({ label, error, icon: Icon, ...props }) => (
 
     <input
       {...props}
-      className={`w-full px-3 py-2 bg-[#FFF7F2] border rounded-md text-[#010D3E] text-sm placeholder-[#c26328]/60 transition-colors
+      className={`w-full px-3 py-2 bg-[#FFF7F2] border rounded-md text-[#010D3E] text-base sm:text-sm placeholder-[#c26328]/60 transition-colors
       focus:outline-none focus:ring-2 focus:ring-[#ff734d]/60
       ${error ? "border-red-500" : "border-[#FAC67A] hover:border-[#ff734d]"}`}
     />

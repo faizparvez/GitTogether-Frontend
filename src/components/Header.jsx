@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -12,6 +12,15 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // keeps the header readable once page content is behind it
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // --- API and Event Handlers ---
   const handleLogout = async () => {
@@ -27,7 +36,11 @@ const Header = () => {
 
   // --- JSX Rendering ---
   return (
-    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-sm">
+    <header
+      className={`fixed top-0 left-0 w-full z-50 backdrop-blur-sm ${
+        isMenuOpen ? "bg-[#FFF7F2]/95 md:bg-transparent" : ""
+      } ${isScrolled ? "header-scrolled" : ""}`}
+    >
       {/* Navbar */}
       <div className="py-5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -35,6 +48,7 @@ const Header = () => {
             {/* Logo and Brand Name */}
             <Link
               to="/"
+              onClick={() => setIsMenuOpen(false)}
               className="flex cursor-pointer items-center gap-3 group"
             >
               <svg
@@ -79,28 +93,28 @@ const Header = () => {
             {/* Desktop Navigation - Centered (Always Visible) */}
             {!user && (
               <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center gap-8 md:flex">
-                <a
-                  href="#product"
+                <Link
+                  to="/#product"
                   className="font-medium text-black transition-colors duration-300 hover:text-[#ff734d]"
                 >
                   Product
-                </a>
-                <a
-                  href="#workflow"
+                </Link>
+                <Link
+                  to="/#workflow"
                   className="font-medium text-black transition-colors duration-300 hover:text-[#ff734d]"
                 >
                   Workflow
-                </a>
-                <a
-                  href="#testimonials"
+                </Link>
+                <Link
+                  to="/#testimonials"
                   className="font-medium text-black transition-colors duration-300 hover:text-[#ff734d]"
                 >
                   Testimonials
-                </a>
+                </Link>
               </nav>
             )}
             {user && (
-              <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center gap-8 md:flex">
+              <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center gap-4 lg:gap-8 md:flex">
                 <Link
                   to="/feed"
                   className="font-medium text-black transition-colors duration-300 hover:text-[#ff734d]"
@@ -180,7 +194,10 @@ const Header = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="cursor-pointer md:hidden"
+              type="button"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              className="-mr-2.5 cursor-pointer p-2.5 md:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               <svg
@@ -202,7 +219,7 @@ const Header = () => {
 
           {/* Mobile Navigation Menu */}
           {isMenuOpen && (
-            <div className="mt-4 border-t border-gray-200 pb-4 md:hidden">
+            <div className="mt-4 border-t border-gray-200 pb-4 max-h-[calc(100dvh-6rem)] overflow-y-auto md:hidden">
               <nav className="flex flex-col gap-4 pt-4">
                 {user ? (
                   <>
@@ -269,29 +286,52 @@ const Header = () => {
                     </button>
                   </>
                 ) : (
-                  <Link
-                    to="/login"
-                    className="btn btn-primary group relative overflow-hidden"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    <span className="inline-flex items-center">
-                      Log In
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="ml-1 h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M13 7l5 5m0 0l-5 5m5-5H6"
-                        />
-                      </svg>
-                    </span>
-                  </Link>
+                  <>
+                    <Link
+                      to="/#product"
+                      className="py-2 text-center font-medium text-black/60 transition-colors duration-300 hover:text-[#ff734d]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Product
+                    </Link>
+                    <Link
+                      to="/#workflow"
+                      className="py-2 text-center font-medium text-black/60 transition-colors duration-300 hover:text-[#ff734d]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Workflow
+                    </Link>
+                    <Link
+                      to="/#testimonials"
+                      className="py-2 text-center font-medium text-black/60 transition-colors duration-300 hover:text-[#ff734d]"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Testimonials
+                    </Link>
+                    <Link
+                      to="/login"
+                      className="btn btn-primary group relative overflow-hidden"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <span className="inline-flex items-center">
+                        Log In
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="ml-1 h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M13 7l5 5m0 0l-5 5m5-5H6"
+                          />
+                        </svg>
+                      </span>
+                    </Link>
+                  </>
                 )}
               </nav>
             </div>

@@ -132,12 +132,12 @@ const Login = () => {
 
   return (
     <div
-      className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFE8D6] to-[#bc6a30]
+      className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 py-10 bg-gradient-to-b from-[#FFE8D6] to-[#bc6a30]
 "
     >
       {/* The main authentication card */}
       <div className="relative z-10 w-full max-w-md animate-fade-in mt-15">
-        <div className="rounded-2xl border border-[rgba(255,115,77,0.2)] bg-white/90 backdrop-blur-sm shadow-2xl shadow-[rgba(255,115,77,0.1)] p-8">
+        <div className="rounded-2xl border border-[rgba(255,115,77,0.2)] bg-white/90 backdrop-blur-sm shadow-2xl shadow-[rgba(255,115,77,0.1)] p-6 sm:p-8">
           {/* Header Section with Logo */}
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold tracking-tight text-[#010D3E]">
@@ -153,7 +153,7 @@ const Login = () => {
           {/* Login/Sign Up Form */}
           <div className="space-y-4">
             {!isLoginForm && (
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3">
                     <UserIcon />

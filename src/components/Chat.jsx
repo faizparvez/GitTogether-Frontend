@@ -142,7 +142,7 @@ const Chat = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FFE4D1] to-[#c26328] px-6 py-8">
+    <div className="min-h-screen bg-gradient-to-b from-[#FFE4D1] to-[#c26328] px-4 sm:px-6 pt-8 pb-4 md:pb-8">
       <div className="max-w-4xl mx-auto">
         {/* Chat Container */}
         <div
@@ -152,7 +152,7 @@ const Chat = () => {
         bg-white/80 backdrop-blur-xl 
         shadow-xl 
         overflow-hidden 
-        h-[80vh] 
+        h-[80vh] max-md:h-[calc(100dvh-7rem)] [@media(max-height:500px)]:h-[calc(100dvh-7rem)] min-h-60
         flex flex-col 
         mt-16
       "
@@ -160,14 +160,14 @@ const Chat = () => {
           {/* Header */}
           <div
             className="
-          flex items-center justify-between 
-          px-6 py-4 
+          flex items-center justify-between gap-3 
+          px-4 sm:px-6 py-4 [@media(max-height:500px)]:py-2
           border-b border-[#ff734d55] 
           bg-white/70 backdrop-blur
         "
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#ff734d] to-[#d64000] flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-r from-[#ff734d] to-[#d64000] flex items-center justify-center shadow-md">
                 <svg
                   className="w-5 h-5 text-white"
                   fill="none"
@@ -190,7 +190,7 @@ const Chat = () => {
               </div>
             </div>
 
-            <p className="text-xs text-[#00000088]">
+            <p className="text-xs text-right text-[#00000088]">
               {lastSeen
                 ? `Last seen: ${formatTime(lastSeen)}`
                 : "Loading last seen..."}
@@ -202,7 +202,7 @@ const Chat = () => {
             ref={messagesContainerRef}
             className="
             flex-1 overflow-y-auto 
-            p-6 space-y-4 
+            p-4 sm:p-6 space-y-4 
             bg-[#FFF7F2]/50
             border-b border-[#ff734d33]
           "
@@ -242,7 +242,7 @@ const Chat = () => {
                     <div
                       className={`flex flex-col ${
                         isMe ? "items-end" : "items-start"
-                      } max-w-[70%]`}
+                      } max-w-[85%] sm:max-w-[70%]`}
                     >
                       <div
                         className={`flex items-center gap-2 mb-1 ${
@@ -268,7 +268,7 @@ const Chat = () => {
                         }
                       `}
                       >
-                        <p className="text-sm leading-relaxed">{msg.text}</p>
+                        <p className="text-sm leading-relaxed [overflow-wrap:anywhere]">{msg.text}</p>
                       </div>
 
                       <span className="text-xs text-[#00000055] mt-1">
@@ -282,17 +282,17 @@ const Chat = () => {
           </div>
 
           {/* Input */}
-          <div className="flex items-center gap-3 px-6 py-4 border-t border-[#ff734d55] bg-white/70 backdrop-blur">
+          <div className="flex items-center gap-3 px-4 sm:px-6 py-4 [@media(max-height:500px)]:py-2 border-t border-[#ff734d55] bg-white/70 backdrop-blur">
             <input
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && sendMessage()}
               placeholder="Type your message..."
               className="
-              flex-1 h-10 rounded-md 
+              flex-1 min-w-0 h-10 rounded-md 
               border border-[#ff734d55] 
               bg-white/80 px-3 py-2 
-              text-sm text-[#010D3E] 
+              text-base sm:text-sm text-[#010D3E] 
               placeholder:text-[#00000055]
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff734d]
             "
@@ -304,7 +304,7 @@ const Chat = () => {
               inline-flex items-center justify-center 
               rounded-md text-sm font-medium 
               bg-gradient-to-r from-[#ff734d] to-[#d64000] text-white 
-              h-10 px-6 shadow-md 
+              h-10 px-4 sm:px-6 shrink-0 shadow-md 
               disabled:opacity-50
               border border-[#ff734d55]
             "

@@ -46,8 +46,8 @@ const Requests = () => {
       <div className="min-h-screen bg-gradient-to-b from-[#FFE4D1] to-[#c26328] px-6 pb-20 pt-14">
         {/* Page Heading Shimmer */}
         <div className="section-heading mb-14 text-center">
-          <div className="h-10 w-80 bg-white/40 rounded-lg mx-auto mb-4 animate-pulse"></div>
-          <div className="h-6 w-[500px] bg-white/30 rounded-lg mx-auto animate-pulse"></div>
+          <div className="h-10 w-80 max-w-full bg-white/40 rounded-lg mx-auto mb-4 animate-pulse"></div>
+          <div className="h-6 w-[500px] max-w-full bg-white/30 rounded-lg mx-auto animate-pulse"></div>
         </div>
 
         {/* Card Shimmer Grid */}
@@ -98,7 +98,7 @@ const Requests = () => {
   if (requests?.length === 0 && !isLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#FFE4D1] to-[#c26328] px-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-[#010D3E] mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-center text-[#010D3E] mb-4">
           No Requests Yet
         </h1>
         <p className="text-lg text-[#000000]/70 mb-8 text-center max-w-xl">
@@ -174,7 +174,7 @@ const Requests = () => {
               </div>
 
               <Link to={`/profile/${u._id}`}>
-                <h2 className="text-2xl font-semibold text-[#010D3E] hover:text-[#d64000] transition-colors">
+                <h2 className="text-2xl font-semibold [overflow-wrap:anywhere] text-[#010D3E] hover:text-[#d64000] transition-colors">
                   {u.firstName} {u.lastName}
                 </h2>
               </Link>

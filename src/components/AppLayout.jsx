@@ -1,4 +1,9 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import {
+  Outlet,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import { useEffect } from "react";
@@ -11,6 +16,8 @@ const AppLayout = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector((store) => store.user);
+  const location = useLocation();
+  const navigationType = useNavigationType();
 
   const fetchUser = async () => {
     if (userData) return;  // we make the api call only when user is not present, else return
@@ -33,6 +40,15 @@ const AppLayout = () => {
   useEffect(() => {
     fetchUser();
   }, []);
+
+  // open new pages at the top (or at the linked section); back/forward keeps the browser's own scroll position
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else if (navigationType !== "POP") {
+      window.scrollTo(0, 0);
+    }
+  }, [location, navigationType]);
 
   return (
     <div>

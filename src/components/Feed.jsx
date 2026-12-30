@@ -118,9 +118,9 @@ const Feed = () => {
   // ------------------------------------------------------------------
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-[#FFE4D1] to-[#c26328] overflow-x-hidden">
-      <div className="relative flex items-center justify-center min-h-screen px-4 py-20">
+      <div className="relative grid grid-cols-2 content-center items-center sm:flex sm:justify-center min-h-screen px-4 pt-22 pb-12 sm:pt-28 sm:pb-20 lg:py-20">
         {/* LEFT BUTTON */}
-        <div className="flex-1 flex justify-center mt-10">
+        <div className="flex-1 flex justify-center mt-4 sm:mt-10">
           <div className="group flex flex-col items-center space-y-4">
             {/* ICON is the REAL button */}
             <button
@@ -153,7 +153,7 @@ const Feed = () => {
         </div>
 
         {/* CARD STACK */}
-        <div className="relative flex items-center justify-center flex-shrink-0">
+        <div className="relative order-first col-span-2 sm:order-none grid items-center justify-items-center justify-center sm:w-80 lg:w-0 flex-shrink-0">
           {feed.slice(0, 3).map((user, index) => (
             <SwipeableCard
               key={user._id}
@@ -169,7 +169,7 @@ const Feed = () => {
         </div>
 
         {/* RIGHT BUTTON */}
-        <div className="flex-1 flex justify-center mt-10">
+        <div className="flex-1 flex justify-center mt-4 sm:mt-10">
           <div className="group flex flex-col items-center space-y-4">
             <button
               type="button"
@@ -198,7 +198,7 @@ const Feed = () => {
 
       {/* FIXED COUNTERS */}
       {feed.length > 0 && (
-        <div className="fixed top-24 right-6 z-50">
+        <div className="absolute sm:fixed top-20 sm:top-24 right-6 z-40">
           <div className="bg-white/70 backdrop-blur-xl border border-[#ff734d33] rounded-lg px-4 py-2 shadow-orange-lg">
             <span className="text-sm font-medium text-[#010D3E]">
               {feed.length} profile{feed.length !== 1 ? "s" : ""} left
@@ -207,7 +207,7 @@ const Feed = () => {
         </div>
       )}
 
-      <div className="fixed top-25 left-6 z-50">
+      <div className="hidden sm:block fixed top-25 left-6 z-40">
         <div className="bg-white/70 backdrop-blur-xl border border-[#ff734d33] px-4 py-2 rounded-lg shadow-orange-lg">
           <p className="text-[#00000099] text-sm font-medium">
             Use the side buttons

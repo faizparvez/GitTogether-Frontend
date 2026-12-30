@@ -97,7 +97,7 @@ function PlanCard({ plan, onBuy }) {
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       className={cn(
-        "relative rounded-2xl p-8 w-full lg:w-80 transition-all duration-300",
+        "relative rounded-2xl p-6 sm:p-8 w-full max-w-md lg:max-w-none lg:w-80 transition-all duration-300",
         plan.popular
           ? "lg:scale-105 shadow-2xl shadow-[rgba(255,115,77,0.28)]"
           : "shadow-xl shadow-[rgba(255,115,77,0.08)] hover:shadow-2xl hover:shadow-[rgba(255,115,77,0.12)]"

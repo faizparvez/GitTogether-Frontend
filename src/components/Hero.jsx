@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 const DeveloperCard = ({ developer, position, rotation, animationDelay }) => {
   return (
     <div
-      className={`absolute ${position} animate-subtle-float`}
+      className={`absolute ${position} hidden xl:block animate-subtle-float`}
       style={{ animationDelay }}
     >
       <div className={`transform ${rotation}`}>
@@ -70,41 +70,41 @@ const Hero = () => {
   }, [animatedWords.length]);
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFF7F2] to-[#FFDCC2] px-6 md:px-8 lg:px-12 py-8">
+    <main className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFF7F2] to-[#FFDCC2] px-4 sm:px-6 md:px-8 lg:px-12 py-8">
       {/* Floating Developer Cards */}
       <DeveloperCard
         developer={developers[0]}
-        position="top-24 left-12 lg:top-32 lg:left-24"
+        position="top-28 left-10 2xl:top-32 2xl:left-24"
         rotation="-rotate-4"
         animationDelay="0s"
       />
       <DeveloperCard
         developer={developers[1]}
-        position="top-32 right-12 lg:top-40 lg:right-24"
+        position="top-36 right-10 2xl:top-40 2xl:right-24"
         rotation="rotate-2"
         animationDelay="-2s"
       />
       <DeveloperCard
         developer={developers[2]}
-        position="bottom-20 left-22 lg:bottom-26 lg:left-34"
+        position="bottom-20 left-16 2xl:bottom-26 2xl:left-34"
         rotation="rotate-3"
         animationDelay="-4s"
       />
       <DeveloperCard
         developer={developers[3]}
-        position="bottom-12 right-20 lg:bottom-16 lg:right-32"
+        position="bottom-14 right-14 2xl:bottom-16 2xl:right-32"
         rotation="-rotate-4"
         animationDelay="-6s"
       />
 
       {/* Main Content */}
-      <div className="text-center relative z-10 max-w-5xl mx-auto px-4 py-20">
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-poppins font-bold tracking-tight text-[#010D3E] mb-6 lg:mb-8 leading-tight">
+      <div className="text-center relative z-10 max-w-5xl mx-auto sm:px-4 py-20">
+        <h1 className="text-4xl min-[375px]:text-5xl sm:text-6xl lg:text-7xl font-poppins font-bold tracking-tight text-[#010D3E] mb-6 lg:mb-8 leading-tight">
           Find Your Perfect <br />
           <span className="inline-block">
             <span
               key={currentWordIndex}
-              className="inline-block word-slide-animation bg-gradient-to-r from-[#ff734d] to-[#d64000]"
+              className="inline-block whitespace-nowrap word-slide-animation bg-gradient-to-r from-[#ff734d] to-[#d64000]"
               style={{
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",

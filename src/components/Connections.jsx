@@ -43,12 +43,12 @@ const Connections = () => {
         <div className="relative z-10 container mx-auto max-w-6xl">
           {/* Header shimmer */}
           <div className="text-center mb-12 pt-2">
-            <div className="h-12 w-96 bg-[#FFF1E8] rounded-lg mx-auto mb-4 animate-pulse"></div>
-            <div className="h-6 w-[560px] bg-[#FFF1E8] rounded-lg mx-auto animate-pulse"></div>
+            <div className="h-12 w-96 max-w-full bg-[#FFF1E8] rounded-lg mx-auto mb-4 animate-pulse"></div>
+            <div className="h-6 w-[560px] max-w-full bg-[#FFF1E8] rounded-lg mx-auto animate-pulse"></div>
           </div>
 
           {/* Grid shimmer */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
@@ -143,7 +143,7 @@ const Connections = () => {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {connections.map((connection) => {
             const {
               _id,
@@ -164,8 +164,8 @@ const Connections = () => {
                 className="rounded-2xl border border-[rgba(194,99,40,0.08)] bg-white backdrop-blur-sm shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 {/* Card content */}
-                <div className="p-6">
-                  <div className="flex items-start gap-6">
+                <div className="p-4 sm:p-6">
+                  <div className="flex items-start gap-4 sm:gap-6">
                     {/* Avatar */}
                     <div className="flex-shrink-0">
                       <img
@@ -177,7 +177,7 @@ const Connections = () => {
 
                     {/* Info */}
                     <div className="flex-grow min-w-0">
-                      <h2 className="font-semibold text-xl text-[#010D3E] hover:text-gradient-hero transition-all">
+                      <h2 className="font-semibold text-xl [overflow-wrap:anywhere] text-[#010D3E] hover:text-gradient-hero transition-all">
                         {firstName + " " + lastName}
                       </h2>
 
@@ -218,7 +218,7 @@ const Connections = () => {
                 </div>
 
                 {/* Footer CTA */}
-                <div className="flex items-center p-6 pt-0 gap-3">
+                <div className="flex items-center p-4 sm:p-6 pt-0 sm:pt-0 gap-3">
                   {/* Start Chat Button (50%) */}
                   <Link to={"/chat/" + _id} className="w-1/2">
                     <button
@@ -227,7 +227,7 @@ const Connections = () => {
         rounded-lg text-sm font-semibold
         transition-all duration-300 cursor-pointer
         bg-gradient-to-r from-[#ff734d] to-[#d64000]
-        text-white h-11 px-4
+        text-white h-11 px-2 sm:px-4 whitespace-nowrap
         shadow-[0_4px_12px_rgba(255,115,77,0.35)]
         hover:shadow-[0_6px_18px_rgba(255,115,77,0.45)]
         hover:brightness-110
@@ -249,7 +249,7 @@ const Connections = () => {
         transition-all duration-300
         border border-[#ff734d33]
         bg-white/70 text-[#c26328]
-        h-11 px-4
+        h-11 px-2 sm:px-4 whitespace-nowrap
         shadow-sm
         hover:bg-[#FFF3EB]
         hover:shadow-md

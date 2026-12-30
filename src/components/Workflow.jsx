@@ -112,11 +112,11 @@ export function Workflow() {
         {/* Timeline Container */}
         <div className="relative max-w-5xl mx-auto">
           {/* Vertical Timeline Line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-[#ff734d]/20 to-transparent md:-ml-px"></div>
+          <div className="absolute left-6 -ml-px md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-[#ff734d]/20 to-transparent md:-ml-px"></div>
 
           {/* Animated Progress Line */}
           <div
-            className="absolute left-6 md:left-1/2 top-0 w-0.5 bg-gradient-to-b from-[#ff734d] via-[#d64000] to-[#c26328] md:-ml-px transition-all duration-500 ease-out"
+            className="absolute left-6 -ml-px md:left-1/2 top-0 w-0.5 bg-gradient-to-b from-[#ff734d] via-[#d64000] to-[#c26328] md:-ml-px transition-all duration-500 ease-out"
             style={{
               height: `${(activeStep / (timelineSteps.length - 1)) * 100}%`,
             }}
@@ -204,7 +204,7 @@ function TimelineCard({ step, index, isActive, isEven }) {
       }`}
     >
       {/* Node */}
-      <div className="absolute left-6 md:left-1/2 md:-translate-x-1/2 z-20">
+      <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 z-20">
         <div
           className={`relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-500 border-4 border-[#0b0908] ${
             isActive
@@ -227,7 +227,7 @@ function TimelineCard({ step, index, isActive, isEven }) {
 
       {/* Card */}
       <div
-        className={`ml-24 md:ml-0 ${
+        className={`min-w-0 ml-16 sm:ml-20 md:ml-0 ${
           isEven
             ? "md:w-[calc(50%-3rem)] md:pr-12"
             : "md:w-[calc(50%-3rem)] md:pl-12"
@@ -239,7 +239,7 @@ function TimelineCard({ step, index, isActive, isEven }) {
         style={{ transitionDelay: `${animationDelay}ms` }}
       >
         <div
-          className={`relative bg-[#15100f] rounded-2xl p-8 border transition-all duration-500 group hover:-translate-y-2 ${
+          className={`relative bg-[#15100f] rounded-2xl p-5 sm:p-8 border transition-all duration-500 group hover:-translate-y-2 ${
             isActive
               ? "border-[#ff734d]/30 shadow-orange-lg"
               : "border-[#ff734d]/10"
@@ -254,7 +254,7 @@ function TimelineCard({ step, index, isActive, isEven }) {
               </span>
             </div>
 
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-gradient-hero transition-all duration-300">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-gradient-hero transition-all duration-300">
               {step.title}
             </h3>
 

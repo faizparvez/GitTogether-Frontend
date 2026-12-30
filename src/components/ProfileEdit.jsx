@@ -150,7 +150,7 @@ const ProfilePage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#FFE4D1] to-[#c26328] py-20">
       <div className="absolute top-24 right-20 w-72 h-72 bg-[#ff734d]/15 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#d64000]/15 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 left-20 w-80 max-w-[calc(100vw-7rem)] h-80 bg-[#d64000]/15 rounded-full blur-3xl"></div>
 
       <div className="relative max-w-4xl mx-auto px-6">
         {/* Header */}

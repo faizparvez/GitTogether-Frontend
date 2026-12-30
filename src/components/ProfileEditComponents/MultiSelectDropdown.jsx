@@ -47,7 +47,9 @@ const MultiSelectDropdown = ({
               {item}
               <button
                 onClick={() => handleRemove(item)}
-                className="hover:text-red-500 transition-colors"
+                type="button"
+                aria-label={`Remove ${item}`}
+                className="-my-2 -mx-3 p-3 cursor-pointer hover:text-red-500 transition-colors"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -90,7 +92,7 @@ const MultiSelectDropdown = ({
                 placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full px-3 py-2 bg-[#FFE8D6] border border-[#FAC67A] rounded-md text-sm text-[#010D3E] placeholder-[#c26328]/60 focus:outline-none focus:ring-2 focus:ring-[#ff734d]"
+                className="w-full px-3 py-2 bg-[#FFE8D6] border border-[#FAC67A] rounded-md text-base sm:text-sm text-[#010D3E] placeholder-[#c26328]/60 focus:outline-none focus:ring-2 focus:ring-[#ff734d]"
               />
             </div>
 

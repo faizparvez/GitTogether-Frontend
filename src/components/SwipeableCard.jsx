@@ -23,7 +23,7 @@ const SwipeableCard = ({
 
   return (
     <div
-      className="absolute w-80 h-auto mt-10 max-w-sm will-change-transform"
+      className="[grid-area:1/1] w-[min(20rem,calc(100vw-3rem))] h-auto mt-10 max-w-sm will-change-transform"
       style={{
         zIndex,
         contain: "layout style paint",
@@ -91,7 +91,7 @@ const SwipeableCard = ({
 
         {/* NAME + TITLE */}
         <div className="pt-3 pb-3 px-6 text-center border-b border-[rgba(255,115,77,0.1)]">
-          <h2 className="text-2xl font-bold text-[#010D3E] leading-tight">
+          <h2 className="text-2xl font-bold text-[#010D3E] leading-tight [overflow-wrap:anywhere]">
             {user.firstName} {user.lastName}
           </h2>
 

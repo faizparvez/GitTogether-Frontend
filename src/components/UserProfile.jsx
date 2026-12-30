@@ -61,7 +61,7 @@ const UserProfile = () => {
         {/* Main Profile Card */}
         <div className="rounded-lg border border-[rgba(255,115,77,0.2)] bg-white/90 shadow-xl backdrop-blur-sm">
           {/* Header Section */}
-          <div className="p-8 border-b border-[rgba(255,115,77,0.15)]">
+          <div className="p-5 sm:p-8 border-b border-[rgba(255,115,77,0.15)]">
             <div className="flex flex-col sm:flex-row gap-6 items-start">
               {/* Avatar */}
               <img
@@ -71,10 +71,10 @@ const UserProfile = () => {
               />
 
               {/* Info */}
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 min-w-0 w-full">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
-                  <div>
-                    <h1 className="text-3xl ml-6 font-bold text-[#010D3E] tracking-tight mb-2">
+                  <div className="min-w-0">
+                    <h1 className="text-3xl sm:ml-6 [overflow-wrap:anywhere] font-bold text-[#010D3E] tracking-tight mb-2">
                       {profile.firstName} {profile.lastName}
                     </h1>
 
@@ -99,7 +99,7 @@ const UserProfile = () => {
                   {isOwnProfile && (
                     <button
                       onClick={handleEditProfile}
-                      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium bg-gradient-to-r from-[#ff734d] to-[#d64000] text-white px-4 py-2 shadow-lg hover:opacity-90 transition-all"
+                      className="inline-flex shrink-0 whitespace-nowrap cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium bg-gradient-to-r from-[#ff734d] to-[#d64000] text-white px-4 py-2 shadow-lg hover:opacity-90 transition-all"
                     >
                       <Edit className="w-4 h-4" />
                       Edit Profile
@@ -123,10 +123,10 @@ const UserProfile = () => {
           </div>
 
           {/* Content Section */}
-          <div className="p-8">
+          <div className="p-5 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* LEFT COLUMN */}
-              <div className="lg:col-span-2 space-y-8">
+              <div className="min-w-0 lg:col-span-2 space-y-8">
                 {/* About */}
                 {profile.about && (
                   <div>
@@ -134,7 +134,7 @@ const UserProfile = () => {
                       <User className="w-5 h-5 text-[#ff734d]" />
                       About
                     </h2>
-                    <p className="text-[#000000]/80 leading-relaxed">
+                    <p className="text-[#000000]/80 leading-relaxed [overflow-wrap:anywhere]">
                       {profile.about}
                     </p>
                   </div>

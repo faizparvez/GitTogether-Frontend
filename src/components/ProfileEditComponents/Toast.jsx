@@ -8,9 +8,9 @@ const Toast = ({ message, type, onClose }) => {
   }, [onClose]);
 
   return (
-    <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-top-5 duration-300">
+    <div className="fixed top-4 right-4 max-w-[calc(100vw-2rem)] z-50 animate-in slide-in-from-top-5 duration-300">
       <div
-        className={`rounded-lg border shadow-xl p-4 flex items-start gap-3 min-w-[320px]
+        className={`rounded-lg border shadow-xl p-4 flex items-start gap-3 sm:min-w-[320px]
         ${type === "success"
           ? "bg-[#FFF7F2] border-[#ff734d]"
           : "bg-[#FFF7F2] border-red-500"}`}
@@ -31,7 +31,8 @@ const Toast = ({ message, type, onClose }) => {
 
         <button
           onClick={onClose}
-          className="text-[#c26328] hover:text-[#ff734d]"
+          aria-label="Close"
+          className="-m-3 p-3 cursor-pointer text-[#c26328] hover:text-[#ff734d]"
         >
           <X className="w-4 h-4" />
         </button>

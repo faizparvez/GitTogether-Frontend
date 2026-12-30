@@ -45,7 +45,7 @@ const FooterLink = ({ href, children, external = false }) =>
   ) : (
     <Link
       to={href}
-      className="text-gray-400 hover:text-[#ff734d] transition-colors duration-300"
+      className="inline-block py-1.5 md:inline md:py-0 text-gray-400 hover:text-[#ff734d] transition-colors duration-300"
     >
       {children}
     </Link>
@@ -161,11 +161,11 @@ const Footer = () => {
 
   return (
     <footer className="bg-black text-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-12">
           {/* Brand Section */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 md:col-span-1 lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <svg
                 className="h-10 w-10 rounded-lg"
@@ -221,7 +221,7 @@ const Footer = () => {
           {/* Product Links */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-white">Product</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1 md:space-y-3">
               {footerLinks.product.map((link) => (
                 <li key={link.name}>
                   <FooterLink href={link.href}>{link.name}</FooterLink>
@@ -233,7 +233,7 @@ const Footer = () => {
           {/* Company Links */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-white">Company</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1 md:space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   <FooterLink href={link.href}>{link.name}</FooterLink>
@@ -245,7 +245,7 @@ const Footer = () => {
           {/* Legal Links */}
           <div>
             <h3 className="font-semibold text-lg mb-4 text-white">Legal</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1 md:space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
                   <FooterLink href={link.href}>{link.name}</FooterLink>
@@ -256,7 +256,7 @@ const Footer = () => {
         </div>
 
         {/* Newsletter Signup */}
-        <div className="mt-16 pt-8 border-t border-gray-800">
+        <div className="mt-10 md:mt-16 pt-8 border-t border-gray-800">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="font-semibold text-xl mb-2 text-white">
@@ -290,7 +290,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-10 md:mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-col md:flex-row items-center gap-4 text-gray-400">
             <p>&copy; {currentYear} GitTogether. All rights reserved.</p>
             <div className="hidden md:block w-px h-4 bg-gray-700"></div>
