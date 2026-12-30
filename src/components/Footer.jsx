@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
 
 /**
  * Reusable Social Link Component
@@ -107,7 +106,6 @@ const HeartIcon = () => (
  */
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const [email, setEmail] = useState("");
 
   const footerLinks = {
     product: [
@@ -151,13 +149,6 @@ const Footer = () => {
     },
     { name: "Email", icon: MailIcon, href: "/", ariaLabel: "Send us an email" },
   ];
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    // Handle newsletter subscription
-    console.log("Subscribing email:", email);
-    setEmail("");
-  };
 
   return (
     <footer className="bg-black text-white">
@@ -252,40 +243,6 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-
-        {/* Newsletter Signup */}
-        <div className="mt-10 md:mt-16 pt-8 border-t border-gray-800">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h3 className="font-semibold text-xl mb-2 text-white">
-                Stay Updated
-              </h3>
-              <p className="text-gray-400">
-                Get the latest updates on developer connections and
-                collaboration tips.
-              </p>
-            </div>
-            <form
-              onSubmit={handleSubscribe}
-              className="flex flex-col sm:flex-row gap-3"
-            >
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                required
-                className="flex-1 px-4 py-3 bg-[#1a1614] border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-[#ff734d] transition-colors duration-300"
-              />
-              <button
-                type="submit"
-                className="bg-gradient-to-r from-[#ff734d] to-[#d64000] text-white px-6 py-3 rounded-lg font-medium hover:shadow-orange-lg transition-all duration-300 whitespace-nowrap hover:-translate-y-0.5"
-              >
-                Subscribe
-              </button>
-            </form>
           </div>
         </div>
 
